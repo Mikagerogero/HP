@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CANVAS 資料請求｜株式会社みかげ</title>
+<meta name="description" content="株式会社みかげの教育プログラム「CANVAS」（学生版・企業版・By CANVAS）の資料請求フォーム。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove('js')},4000)</script>
+<link rel="stylesheet" href="/css/style.css?v=20261208e">
+<link rel="stylesheet" href="/css/pages.css?v=20261208e">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 48 48">
+    <!-- 名刺ロゴを簡易トレースした仮マーク（正式ロゴデータに差し替え） -->
+    <g fill="none" stroke="#A5161F" stroke-width="3" stroke-linejoin="round">
+      <rect x="3" y="3" width="42" height="42"/>
+      <path d="M17 3V45M3 17H31M3 30H45M31 17V45M24 3V17"/>
+      <path d="M31 3L45 17"/>
+      <path d="M38 17L45 24" stroke-width="2.4"/>
+    </g>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap hd">
+    <a href="/" class="logo" aria-label="株式会社みかげ トップ">
+      <svg><use href="#mark"/></svg>
+      <b>株式会社<span>みかげ</span></b>
+    </a>
+    <nav id="nav">
+      <ul>
+        <li><a href="/#philosophy">私たちの想い</a></li>
+        <li><a href="/#service">事業内容</a></li>
+        <li><a href="/canvas/" class="nav-canvas">CANVAS</a></li>
+        <li><a href="/#works">実績</a></li>
+        <li><a href="/#company">会社概要</a></li>
+      </ul>
+    </nav>
+    <a href="/contact/" class="btn">お問い合わせ</a>
+    <button class="menu-btn" aria-label="メニュー" onclick="document.getElementById('nav').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero is-narrow">
+  <div class="shippo-deco"></div>
+  <div class="wrap">
+    <ol class="crumb"><li><a href="/">トップ</a></li><li><a href="/canvas/">CANVAS</a></li><li aria-current="page">資料請求</li></ol>
+    <div class="en" style="color:var(--sky-deep)">REQUEST</div>
+    <h1>CANVAS 資料請求</h1>
+    <p class="lead">CANVAS（学生版・企業版・By CANVAS）の資料をご案内します。下のフォームにご入力ください。</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="form-wrap">
+      <div class="form-card">
+      <form class="form" data-form="request" novalidate>
+        <fieldset class="field" data-label="興味のあるプログラム" data-need-one="program">
+          <legend>興味のあるプログラム<span class="req">必須</span><span style="font-family:var(--sans);font-weight:400;font-size:13px;color:var(--ink-2)">（いくつでも）</span></legend>
+          <div class="choices"><label><input type="checkbox" name="program" value="学生版" data-topic="student"><span>学生版</span></label><label><input type="checkbox" name="program" value="企業版" data-topic="business"><span>企業版</span></label><label><input type="checkbox" name="program" value="By CANVAS" data-topic="by-canvas"><span>By CANVAS</span></label><label><input type="checkbox" name="program" value="まだ決めていない"><span>まだ決めていない</span></label></div>
+          <p class="err">興味のあるプログラムを1つ以上お選びください。</p>
+        </fieldset>
+        <div class="field" data-label="学校名・会社名・団体名">
+          <label class="lb" for="f-org">学校名・会社名・団体名<span class="req">必須</span></label>
+          <input type="text" id="f-org" name="org" required autocomplete="organization" placeholder="例）○○高等学校">
+          <p class="err">学校名・会社名・団体名をご入力ください。</p>
+        </div>
+        <div class="field" data-label="お名前">
+          <label class="lb" for="f-name">お名前<span class="req">必須</span></label>
+          <input type="text" id="f-name" name="name" required autocomplete="name" placeholder="例）花園 佳希">
+          <p class="err">お名前をご入力ください。</p>
+        </div>
+        <div class="field" data-label="メールアドレス">
+          <label class="lb" for="f-email">メールアドレス<span class="req">必須</span></label>
+          <input type="email" id="f-email" name="email" required autocomplete="email" placeholder="例）info@example.com" inputmode="email">
+          <p class="hint">こちらのアドレスに、資料のご案内をお送りします。</p><p class="err">メールアドレスを正しくご入力ください。</p>
+        </div>
+        <div class="field" data-label="電話番号">
+          <label class="lb" for="f-tel">電話番号<span class="opt">任意</span></label>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel" placeholder="例）090-1234-5678" inputmode="tel">
+          
+        </div>
+        <div class="field" data-label="ご質問・ご要望">
+          <label class="lb" for="f-message">ご質問・ご要望<span class="opt">任意</span></label>
+          <textarea id="f-message" name="message" rows="7" placeholder="導入をご検討の時期や、知りたいことがあればご記入ください。"></textarea>
+          
+        </div>
+        <div class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field">
+          <label class="agree"><input type="checkbox" name="agree" required><span><a href="/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>の内容に同意する</span></label>
+          <p class="err">同意のチェックをお願いします。</p>
+        </div>
+        <div class="form-foot">
+          <p class="form-alert" role="alert"></p>
+          <button type="submit" class="btn">送信する</button>
+          <small>送信後、確認のメールを自動でお送りします。</small>
+        </div>
+      </form>
+      <div class="form-done" hidden>
+        <div class="ok"></div>
+        <h2 data-sent="資料請求を受け付けました。" data-mail="メールの作成画面を開きました。"></h2>
+        <p data-sent="ご入力のメールアドレスに、ご案内のメールをお送りしました。届かない場合は、迷惑メールフォルダもご確認ください。" data-mail="入力内容が入ったメールを、そのまま送信してください。作成画面が開かない場合は、hanazono@mikage.info まで直接ご連絡ください。"></p>
+        <div class="btns center"><button type="button" class="btn ghost js-back" hidden>入力画面に戻る</button><a href="/" class="btn ghost">トップページへ戻る</a></div>
+      </div>
+      </div>
+      <aside class="form-side">
+        <div class="side-box is-sky"><h2>送信後の流れ</h2><ol><li>ご入力のアドレスに、ご案内のメールが届きます</li><li>資料をご覧ください</li><li>ご質問や導入のご相談は、いつでもどうぞ</li></ol></div>
+        <div class="side-box"><h2>CANVASについて</h2><p>プログラムの内容は、こちらのページでもご紹介しています。<br><a href="/canvas/">CANVASのページへ →</a></p></div>
+        <div class="side-box"><h2>メールでのご連絡</h2><p>フォームが使えない場合は、こちらへ直接お送りください。<br><a href="mailto:hanazono@mikage.info">hanazono@mikage.info</a></p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a href="/" class="logo"><svg style="background:#FAF7F1;border-radius:6px;padding:3px"><use href="#mark"/></svg><b>株式会社みかげ</b></a>
+        <p class="thanks">皆さまのおかげさまで。</p>
+        <p style="margin:4px 0 0">〒650-0004 兵庫県神戸市中央区中山手通7丁目7-6</p>
+      </div>
+      <ul>
+        <li><a href="/#philosophy">私たちの想い</a></li>
+        <li><a href="/#service">事業内容</a></li>
+        <li><a href="/service/sns/">SNS運用</a></li>
+        <li><a href="/service/movie/">動画制作</a></li>
+        <li><a href="/canvas/">CANVAS</a></li>
+        <li><a href="/#works">実績</a></li>
+        <li><a href="/#company">会社概要</a></li>
+        <li><a href="/contact/">お問い合わせ</a></li>
+        <li><a href="/request/">CANVAS 資料請求</a></li>
+        <li><a href="/privacy/">プライバシーポリシー</a></li>
+      </ul>
+    </div>
+    <div class="copy">© 2026 MIKAGE Inc.</div>
+  </div>
+</footer>
+
+<script src="/js/site.js?v=20261208e"></script>
+<script src="/js/form.js?v=20261208e"></script>
+</body>
+</html>
