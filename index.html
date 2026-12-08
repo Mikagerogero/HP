@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&family=Kaisei+Decol:wght@700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   /* ベース：落ち着いた生成り×墨。赤は名刺由来のアクセントとして控えめに */
@@ -377,6 +378,53 @@ footer a:hover{color:#fff}
   .company th{padding-bottom:0;border-bottom:0}
   .hero-services{gap:6px 18px}
 }
+/* ---------- 文字の動き（トップ／CANVAS／社名の由来） ---------- */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.ch,.fly,.cv-write,.origin-word .src{display:inline-block}
+.origin-word .src{color:var(--red)}
+.origin-word .yomi{font-size:.5em}
+/* 「動きを減らす」設定の端末と、スクリプトが動かない端末では、最初から全部見える */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-split]:not(.is-split){visibility:hidden}
+
+  /* トップ：線が伸びる → 社名 → 理念が1文字ずつ浮かぶ → 添え書き */
+  .js .kv:not(.is-in) .kv-name,.js .kv:not(.is-in) .kv-sub,.js .kv:not(.is-in) h1 .ch{opacity:0}
+  .kv.is-in .kv-name{animation:mvFade .9s .1s backwards}
+  .kv.is-in .kv-name::before{animation:mvLine .8s .2s cubic-bezier(.2,.7,.2,1) backwards}
+  .kv.is-in h1 .ch{animation:mvChar 1.1s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(.5s + var(--l,0s) + var(--i)*65ms)}
+  .kv h1 .nw:last-child .ch{--l:.3s}
+  .kv.is-in .kv-sub{animation:mvFade 1.2s 2.1s backwards}
+
+  /* CANVAS：ロゴが1文字ずつ弾んで出る → 「青春は一瞬だ。」を書くように出す */
+  .js .cv-head:not(.is-in) .cv-kicker,.js .cv-head:not(.is-in) .cv-lead,.js .cv-head:not(.is-in) .cv-logo .ch{opacity:0}
+  .js .cv-head:not(.is-in) .cv-write{clip-path:inset(-60% 100% -60% -8%)}
+  .cv-head.is-in .cv-kicker{animation:cvKick .9s backwards}
+  .cv-head.is-in .cv-logo .ch{animation:cvPop .75s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(.3s + var(--i)*95ms)}
+  .cv-logo .ch:nth-child(odd){--r:-12deg}
+  .cv-logo .ch:nth-child(even){--r:10deg}
+  .cv-head.is-in .cv-write{animation:cvWrite 1s 1.15s cubic-bezier(.45,0,.3,1) backwards}
+  .cv-head.is-in .cv-lead{animation:mvFade .9s 1.9s backwards}
+  .cv-head.is-in .cv-lead+.cv-lead{animation-delay:2.1s}
+
+  /* 社名の由来：「み・か・げ」に順に色がつき、下へ降りて社名になる（降りる動きはスクリプト側） */
+  .origin .label,.origin-word,.origin>p{transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .origin-word{transition-delay:.12s}
+  .origin-arrow{transition:opacity .5s}
+  .origin .src{transition:color .35s}
+  .origin .k::after{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .js .origin:not(.is-in) .label,.js .origin:not(.is-in) .origin-word,.js .origin:not(.is-done)>p{opacity:0;transform:translateY(12px)}
+  .js .origin .src:not(.hot){color:inherit}
+  .js .origin .k:not(.hot)::after{transform:scale(0)}
+  .origin .src.hot{animation:orHop .5s cubic-bezier(.3,.7,.3,1)}
+  .js .origin:not(.is-landed) .origin-arrow,.js .origin:not(.is-landed) .fly{opacity:0}
+}
+@keyframes mvFade{from{opacity:0;transform:translateY(12px)}}
+@keyframes mvLine{from{width:0}}
+@keyframes mvChar{from{opacity:0;transform:translateY(.4em);filter:blur(8px)}}
+@keyframes cvKick{from{opacity:0;letter-spacing:.55em}}
+@keyframes cvPop{from{opacity:0;transform:translateY(.5em) rotate(var(--r,-10deg)) scale(.5)}}
+@keyframes cvWrite{from{clip-path:inset(-60% 100% -60% -8%)}to{clip-path:inset(-60% -8% -60% -8%)}}
+@keyframes orHop{40%{transform:translateY(-.18em)}}
 </style>
 </head>
 <body>
@@ -422,7 +470,7 @@ footer a:hover{color:#fff}
   </video>
   <div class="kv-inner">
     <p class="kv-name">株式会社みかげ<small>MIKAGE Inc. ― KANSAI</small></p>
-    <h1><span class="nw">いまを、残す。</span><br><span class="nw">想いを、つなぐ。</span></h1>
+    <h1 data-split><span class="nw">いまを、残す。</span><br><span class="nw">想いを、つなぐ。</span></h1>
     <p class="kv-sub"><span class="nw">残したものは、時間が経つほど</span><span class="nw">価値を増していく。</span></p>
   </div>
   <p class="kv-credit">映像：私立樟南高等学校 未来創造コース PR動画より</p>
@@ -507,9 +555,9 @@ footer a:hover{color:#fff}
     <div class="origin">
       <div class="shippo-deco"></div><div class="shippo-deco r"></div>
       <div class="label">社名「みかげ」の由来</div>
-      <div class="origin-word">皆さま<span style="font-size:.5em">（<b style="color:var(--red)">み</b>なさま）</span>の お<span class="k">か</span><span class="k">げ</span>さま</div>
+      <div class="origin-word">皆さま<span class="yomi">（<b class="src">み</b>なさま）</span>の <span class="nw">お<span class="k src">か</span><span class="k src">げ</span>さま</span></div>
       <div class="origin-arrow">▼</div>
-      <div class="origin-name">みかげ</div>
+      <div class="origin-name"><span class="sr">みかげ</span><span class="fly" aria-hidden="true">み</span><span class="fly" aria-hidden="true">か</span><span class="fly" aria-hidden="true">げ</span></div>
       <p>いま私たちがあるのは、関わってくださるすべての方の“おかげさま”。<br>その感謝を忘れず、いただいたご縁に、残る仕事でお返ししていきます。</p>
     </div>
   </div>
@@ -564,8 +612,8 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="cv-head">
       <div class="cv-kicker">みかげの教育プログラム</div>
-      <div class="cv-logo">CANVAS</div>
-      <p class="cv-copy">青春は一瞬だ。</p>
+      <div class="cv-logo" data-split>CANVAS</div>
+      <p class="cv-copy"><span class="cv-write">青春は一瞬だ。</span></p>
       <p class="cv-lead">教室の光も、仲間とのやりとりも、今日の全力も。<br>二度と戻らない“いま”を、自分たちの手で残し、届ける。<br><span class="todo">※CANVASの正式な説明文をいただき差し替えます</span></p>
       <p class="cv-lead" style="font-family:var(--hand);font-size:17px">発信プロジェクト「青春は一瞬だ」→ <a href="https://www.youtube.com/@CANVAS-aoharufilm" target="_blank" rel="noopener">YouTube</a> ／ <a href="https://www.instagram.com/seishun_isshun/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
@@ -920,6 +968,75 @@ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>doc
   v.addEventListener('play',sync);v.addEventListener('pause',sync);
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
   sync();
+})();
+// 文字の動き。うまく動かない端末では、目印（.js）を外して最初から全部見せる
+(function(){
+  const root=document.documentElement;
+  try{
+    const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce||!('IntersectionObserver' in window)){root.classList.remove('js');return}
+
+    // 1文字ずつに分ける。読み上げ用に、元の文はそのまま残す
+    document.querySelectorAll('[data-split]').forEach(el=>{
+      const text=el.textContent.replace(/\s+/g,'');
+      const vis=document.createElement('span');vis.setAttribute('aria-hidden','true');
+      while(el.firstChild)vis.appendChild(el.firstChild);
+      const tw=document.createTreeWalker(vis,NodeFilter.SHOW_TEXT),nodes=[];
+      while(tw.nextNode())nodes.push(tw.currentNode);
+      let i=0;
+      nodes.forEach(n=>{
+        const f=document.createDocumentFragment();
+        Array.from(n.nodeValue).forEach(c=>{
+          if(/\s/.test(c)){f.appendChild(document.createTextNode(c));return}
+          const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=c;f.appendChild(s);
+        });
+        n.parentNode.replaceChild(f,n);
+      });
+      const sr=document.createElement('span');sr.className='sr';sr.textContent=text;
+      el.appendChild(sr);el.appendChild(vis);el.classList.add('is-split');
+    });
+
+    // トップ：明朝体が読み込めてから始める（遅いときは1.5秒で始める）
+    const kv=document.querySelector('.kv');
+    if(kv){
+      let done=false;const go=()=>{if(done)return;done=true;requestAnimationFrame(()=>kv.classList.add('is-in'))};
+      setTimeout(go,1500);
+      if(document.fonts&&document.fonts.load)document.fonts.load('600 1em "Shippori Mincho"','いまを、残す。想つなぐ').then(go,go);else go();
+    }
+
+    // 社名の由来：「み・か・げ」が上の言葉から降りてきて、社名になる
+    const playOrigin=o=>{
+      const src=Array.from(o.querySelectorAll('.src')),fly=Array.from(o.querySelectorAll('.fly'));
+      const t1=650,gap=230,t2=t1+src.length*gap+330;
+      o.classList.add('is-in');
+      src.forEach((s,i)=>setTimeout(()=>s.classList.add('hot'),t1+i*gap));
+      setTimeout(()=>{
+        o.classList.add('is-landed');
+        fly.forEach((f,i)=>{
+          const s=src[i];if(!s||!f.animate)return;
+          const a=s.getBoundingClientRect(),b=f.getBoundingClientRect(),
+            fa=parseFloat(getComputedStyle(s).fontSize),fb=parseFloat(getComputedStyle(f).fontSize),
+            dx=(a.left+fa/2)-(b.left+fb/2),dy=(a.top+a.height/2)-(b.top+b.height/2),k=fa/fb,
+            from='translate('+dx+'px,'+dy+'px) scale('+k+')';
+          f.style.transformOrigin=(fb/2)+'px 50%';
+          f.animate([
+            {opacity:0,transform:from},
+            {opacity:1,transform:from,offset:.12},
+            {opacity:1,transform:'translate(0,0) scale(1.16)',offset:.78},
+            {opacity:1,transform:'translate(0,0) scale(1)'}
+          ],{duration:950,delay:i*150,easing:'cubic-bezier(.5,0,.2,1)',fill:'backwards'});
+        });
+      },t2);
+      setTimeout(()=>o.classList.add('is-done'),t2+950+fly.length*150);
+    };
+
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      io.unobserve(e.target);
+      if(e.target.classList.contains('origin'))playOrigin(e.target);else e.target.classList.add('is-in');
+    }),{threshold:.35});
+    document.querySelectorAll('.cv-head,.origin').forEach(el=>io.observe(el));
+  }catch(e){root.classList.remove('js')}
 })();
 </script>
 </body>
