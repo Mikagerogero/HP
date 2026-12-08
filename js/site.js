@@ -93,5 +93,11 @@ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>doc
     // 下層ページなど：見えたら、ふわっと出す
     const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io2.unobserve(e.target);e.target.classList.add('is-in')}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     document.querySelectorAll('[data-reveal]').forEach(el=>io2.observe(el));
+    // 「私たちの想い」：見出しとリード文は、しっかり見えてから動かす
+    const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io3.unobserve(e.target);e.target.classList.add('is-in')}}),{threshold:.6,rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('[data-in]').forEach(el=>io3.observe(el));
+    // 動くイラスト：画面に見えているあいだだけ動かす
+    const io4=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('is-live',e.isIntersecting)));
+    document.querySelectorAll('.keeps>div').forEach(el=>io4.observe(el));
   }catch(e){root.classList.remove('js')}
 })();
