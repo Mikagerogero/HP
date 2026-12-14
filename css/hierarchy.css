@@ -1,0 +1,127 @@
+.page-hero > .crumb {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.hierarchy-content {
+  padding-block: clamp(34px, 5vw, 68px);
+  scroll-margin-top: 72px;
+}
+
+.hierarchy-content .sec-head h2 {
+  margin: 0;
+}
+
+.news-archive {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.news-archive li {
+  display: grid;
+  grid-template-columns: 158px 1fr;
+  align-items: baseline;
+  gap: 10px;
+  padding: clamp(16px, 3vw, 28px) 6px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 96px;
+}
+
+.news-archive li:target {
+  background: #f7ebe3;
+}
+
+.news-archive h2 {
+  margin: 0;
+  font: 700 clamp(16px, 2vw, 21px)/1.55 var(--maru);
+}
+
+.news-archive-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.news-archive-latest {
+  padding: 1px 6px;
+  border: 1px solid #bc8279;
+  border-radius: 5px;
+  color: #86232d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.about-name {
+  display: grid;
+  grid-template-columns: 1fr .8fr;
+  gap: clamp(20px, 5vw, 68px);
+  align-items: center;
+}
+
+.about-name-caption h2 {
+  margin: 0 0 12px;
+  font: 900 clamp(23px, 3vw, 36px)/1.45 var(--maru);
+}
+
+.about-name-caption p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.about-name-art {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 170px;
+  padding: 16px;
+  border: 1px solid #ead7ce;
+  border-radius: 8px;
+  background: #f7ebe3;
+  font-family: var(--maru);
+}
+
+.about-name-art b,
+.about-name-art strong {
+  color: #932e37;
+}
+
+.about-name-art strong {
+  font: 700 clamp(34px, 5vw, 58px)/1.25 var(--mincho);
+  letter-spacing: .12em;
+}
+
+/* 代表の写真は「代表メッセージ」に置くので、会社概要は表だけ */
+.about-company.is-solo {
+  grid-template-columns: 1fr;
+  max-width: 860px;
+}
+
+.about-company figure {
+  margin: 0;
+}
+
+.about-company figure img {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 8px;
+}
+
+@media (max-width: 660px) {
+  .news-archive li,
+  .about-name {
+    grid-template-columns: 1fr;
+  }
+
+  .news-archive li {
+    gap: 5px;
+  }
+}

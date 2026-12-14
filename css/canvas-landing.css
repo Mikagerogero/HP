@@ -1,0 +1,332 @@
+.is-canvas-page {
+  --canvas-ink: #18354a;
+  --canvas-blue: #1b5474;
+  --canvas-paper: var(--bg);
+  --canvas-sky: var(--sky-pale);
+  --canvas-sun: #fcf0c9;
+  --canvas-line: #c4d8e1;
+}
+
+.canvas-opening {
+  padding-block: 20px clamp(32px, 5vw, 68px);
+  color: var(--canvas-ink);
+  background: var(--canvas-paper);
+}
+
+.canvas-opening .crumb {
+  margin-bottom: clamp(18px, 3vw, 38px);
+}
+
+.canvas-opening-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, .85fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 5vw, 70px);
+  align-items: center;
+}
+
+.canvas-opening h1 {
+  margin: 0;
+  color: var(--canvas-blue);
+  font: 400 clamp(48px, 6.5vw, 92px)/1.03 var(--hand);
+  letter-spacing: .08em;
+}
+
+.canvas-opening-lead {
+  margin: 12px 0 7px;
+  font: 900 clamp(23px, 2.6vw, 32px)/1.4 var(--maru);
+  letter-spacing: .015em;
+}
+
+.canvas-entries {
+  display: grid;
+  gap: 8px;
+  margin: 21px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.canvas-entries a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+  min-height: 62px;
+  padding: 9px 13px;
+  border: 1px solid #a9cbd9;
+  border-radius: 9px;
+  background: var(--canvas-sky);
+  line-height: 1.38;
+  text-decoration: none;
+}
+
+.canvas-entries li:nth-child(2) a {
+  border-color: #dcc888;
+  background: var(--canvas-sun);
+}
+
+.canvas-entries li:nth-child(3) a {
+  border-color: #e4bcc0;
+  background: #fff0ee;
+}
+
+.canvas-entries a:hover,
+.canvas-program-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.canvas-entries :is(strong, small) {
+  display: block;
+}
+
+.canvas-entries strong {
+  font: 900 clamp(16px, 1.45vw, 18px)/1.4 var(--maru);
+}
+
+.canvas-entries small {
+  margin-top: 3px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.canvas-entry-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 15px;
+}
+
+.is-canvas-page main :is(a, [tabindex]):focus-visible {
+  outline: 2px solid var(--canvas-blue);
+  outline-offset: 4px;
+}
+
+.canvas-opening-photo {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 7px;
+  border: 1px solid var(--canvas-line);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.canvas-opening-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.canvas-opening-photo figcaption {
+  position: absolute;
+  right: 15px;
+  bottom: 15px;
+  padding: 5px 13px;
+  border-radius: 3px;
+  color: var(--canvas-ink);
+  background: #fff8df;
+  font: 400 clamp(15px, 2vw, 23px)/1.25 var(--hand);
+  transform: rotate(-3deg);
+}
+
+.canvas-programs,
+.canvas-steps {
+  padding-block: clamp(34px, 5.5vw, 72px);
+  color: var(--canvas-ink);
+}
+
+.canvas-programs {
+  background: #fff;
+}
+
+.canvas-section-title {
+  margin: 0 0 clamp(16px, 2.6vw, 28px);
+  font: 900 clamp(24px, 3.3vw, 38px)/1.35 var(--maru);
+}
+
+.canvas-program-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.6vw, 30px);
+}
+
+.canvas-program {
+  --program-accent: #8bbbd0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--canvas-line);
+  border-top: 4px solid var(--program-accent);
+  border-radius: 9px;
+  background: #f7fbfd;
+  scroll-margin-top: 90px;
+}
+
+.canvas-program:nth-child(2) {
+  --program-accent: #d7ad57;
+  border-color: #e3d2a3;
+  border-top-color: var(--program-accent);
+  background: #fffbef;
+}
+
+.canvas-program-production {
+  --program-accent: #ce9096;
+  grid-column: 1 / -1;
+  border-color: #e4bcc0;
+  border-top-color: var(--program-accent);
+  background: #fff7f5;
+}
+
+@media (min-width: 1050px) {
+  .canvas-program-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .canvas-program-production {
+    grid-column: auto;
+  }
+}
+
+.canvas-program:target {
+  outline: 2px solid var(--program-accent);
+  outline-offset: 3px;
+}
+
+.canvas-program h3 {
+  margin: 0;
+  font: 900 clamp(22px, 3vw, 33px)/1.35 var(--maru);
+}
+
+.canvas-program p {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.canvas-program h3 span {
+  display: block;
+  margin-bottom: 2px;
+  color: #465763;
+  font: 700 14px/1.5 var(--sans);
+}
+
+.canvas-program dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 12px;
+  margin: 17px 0 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--program-accent);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.canvas-program dt {
+  font-weight: 700;
+}
+
+.canvas-program dd {
+  margin: 0;
+}
+
+.canvas-program-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--canvas-blue);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.canvas-program-link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.canvas-program-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+}
+
+.canvas-steps p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.canvas-steps {
+  background: var(--canvas-paper);
+}
+
+.canvas-steps ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: canvas-step;
+}
+
+.canvas-steps li {
+  padding: 12px 3px 0;
+  border-top: 2px solid #80a6ba;
+  counter-increment: canvas-step;
+}
+
+.canvas-steps h3 {
+  margin: 0;
+  font: 900 20px/1.4 var(--maru);
+}
+
+.canvas-steps h3::before {
+  content: counter(canvas-step, decimal-leading-zero);
+  margin-right: .55em;
+  color: var(--canvas-blue);
+  font-size: .65em;
+}
+
+@media (max-width: 760px) {
+  .canvas-opening {
+    padding-top: 12px;
+  }
+
+  .canvas-opening-layout,
+  .canvas-program-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .canvas-program-production {
+    grid-column: auto;
+  }
+
+  .canvas-entries {
+    margin-top: 14px;
+  }
+
+  .canvas-entry-arrow {
+    align-self: center;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+
+  .cv-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cv-gallery figcaption .nw {
+    white-space: normal;
+  }
+
+  .canvas-steps ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

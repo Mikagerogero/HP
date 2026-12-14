@@ -1,5 +1,71 @@
 /* 株式会社みかげ 共通スクリプト（トップページ・下層ページ共通） */
 window.__siteReady=1;
+
+// 階層版（標準）では、トップで隠れている見出しへのリンクを各ページにつなぐ。
+(() => {
+  if (document.documentElement.dataset.siteStructure !== 'pages') return;
+  const homeDestinations = {
+    '#philosophy': '/about/#philosophy',
+    '#message': '/about/#message',
+    '#company': '/about/#company',
+    '#name': '/about/#name',
+    '#works': '/works/',
+    '#canvas': '/canvas/',
+    '#contact': '/contact/',
+    '#service': '#choose-purpose',
+  };
+  for (const link of document.querySelectorAll('a[href]:not([data-layout])')) {
+    const url = new URL(link.href);
+    if (url.origin !== location.origin || url.pathname !== '/') continue;
+    const destination = homeDestinations[url.hash];
+    if (destination) link.setAttribute('href', destination);
+  }
+})();
+
+(() => {
+  const section = document.querySelector('#choose-purpose');
+  const toggle = section?.querySelector('.path-motion-toggle');
+  if (!toggle || !('IntersectionObserver' in window)) return;
+
+  const label = toggle.querySelector('span');
+  const scenes = section.querySelectorAll('[data-path-scene]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .28) entry.target.classList.add('is-working');
+      else if (!entry.isIntersecting) entry.target.classList.remove('is-working');
+    }
+  }, {threshold: [0, .28]});
+
+  function syncPlayback() {
+    section.toggleAttribute('data-path-paused', paused || document.hidden);
+    toggle.dataset.paused = String(paused);
+    label.textContent = paused ? '動きを再開' : '動きを止める';
+  }
+
+  function syncMotionPreference() {
+    toggle.hidden = motion.matches;
+    section.toggleAttribute('data-path-motion', !motion.matches);
+    if (motion.matches) {
+      observer.disconnect();
+      scenes.forEach(scene => scene.classList.remove('is-working'));
+    } else {
+      scenes.forEach(scene => observer.observe(scene));
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    syncPlayback();
+  });
+  document.addEventListener('visibilitychange', syncPlayback);
+  motion.addEventListener('change', syncMotionPreference);
+  syncPlayback();
+  syncMotionPreference();
+})();
+
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
   const f=b.dataset.f;
@@ -89,7 +155,8 @@ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>doc
       io.unobserve(e.target);
       if(e.target.classList.contains('origin'))playOrigin(e.target);else e.target.classList.add('is-in');
     }),{threshold:.35});
-    document.querySelectorAll('.finder,.cv-head,.origin').forEach(el=>io.observe(el));
+    document.querySelectorAll('.finder,.cv-head,.origin,[data-contact-hop]').forEach(el=>io.observe(el));
+
     // 下層ページなど：見えたら、ふわっと出す
     const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io2.unobserve(e.target);e.target.classList.add('is-in')}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
     document.querySelectorAll('[data-reveal]').forEach(el=>io2.observe(el));
